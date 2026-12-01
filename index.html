@@ -46,6 +46,15 @@
     .pick-btn.picked { background: var(--primary); color: #fff; }
     .vote-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; }
     @media (max-width: 780px) { .vote-grid { grid-template-columns: 1fr; } }
+
+    /* 可編輯暱稱框 */
+    .nick-box {
+      width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; margin-bottom: 12px; background: #fff; cursor: text;
+    }
+    .nick-box:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+    .nick-box:empty::before { content: attr(data-placeholder); color: #94a3b8; }
+
     .chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; margin: 8px 0 12px; }
     .chip { background: var(--primary-light); color: var(--primary); padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: 0.86rem; }
     .btn-send { width: 100%; background: var(--primary); color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
@@ -59,6 +68,7 @@
     .msg { margin-top: 10px; padding: 10px; border-radius: 8px; font-size: 0.86rem; display: none; }
     .msg.ok { display: block; background: var(--green-bg); color: var(--green-text); }
     .msg.err { display: block; background: var(--red-bg); color: var(--red); }
+    .hide { display: none; }
   </style>
 </head>
 <body>
@@ -87,62 +97,38 @@
         <button type="button" class="tab-btn" id="btnN2" onclick="setNight('2')">2 晚連住（12/31–1/2）</button>
       </div>
     </div>
-    <div class="cards" id="cardsGrid"></div>
-  </div>
 
-  <div class="panel">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-      <div>
-        <h2>互動投票與即時開票統計</h2>
-        <p class="sub">送出後自動寫入 Google 表單（同暱稱重複送出以最新一筆計算）。</p>
-      </div>
-      <button type="button" class="btn-sm" onclick="loadVotes()">🔄 同步最新票數</button>
-    </div>
-
-    <div class="vote-grid">
-      <div>
-        <div style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">1. 投票人暱稱（必填）：</div>
-        <div id="nameSlot"></div>
-
-        <div style="font-weight:700; font-size:0.9rem;">2. 目前已選住宿（最多 2 間）：</div>
-        <div class="chips" id="chipBox"><span style="color:var(--muted); font-size:0.85rem;">尚未選擇，請在上方卡片點「+ 加入選票」</span></div>
-
-        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
-          3. 隨票帶入天數偏好：<strong id="dayBadge" style="color:var(--primary);">12/31-1/1</strong>
+    <div class="cards">
+      <!-- 1. 鹿港以安 -->
+      <div class="card" id="card-鹿港以安">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><h3>鹿港以安</h3><span class="tag" style="background:#eff6ff;color:#2563eb;" id="vc-鹿港以安">目前 0 票</span></div>
+          <div class="area">📍 彰化縣鹿港鎮</div>
+          <div class="tags"><span class="tag g n1-only">當期最低均價</span><span class="tag">文青老宅</span><span class="tag">榻榻米</span><span class="tag">近鹿港老街</span></div>
+          <div class="pbox n1-only"><div><small style="color:#64748b;">9人總價</small><br><b>NT$ 7,760</b></div><div style="text-align:right;"><small style="color:#64748b;">每人每晚</small><br><strong>NT$ 862</strong></div></div>
+          <div class="pbox n2-only hide"><div><small style="color:#64748b;">9人總價</small><br><b>NT$ 19,560</b></div><div style="text-align:right;"><small style="color:#64748b;">每人每晚</small><br><strong>NT$ 1,087</strong></div></div>
+          <ul class="specs n1-only"><li>2x 家庭房－附私人衛浴 ($3,380+$4,380)，12/17前免費取消</li></ul>
+          <ul class="specs n2-only hide"><li>2x 家庭房－附私人衛浴 ($10,780+$8,780)，12/17前免費取消</li></ul>
         </div>
-
-        <button type="button" class="btn-send" id="sendBtn" onclick="sendVote()">送出我的投票</button>
-        <div class="msg" id="msgBox"></div>
+        <button type="button" class="pick-btn" id="btn-鹿港以安" onclick="togglePick('鹿港以安')">+ 加入選票</button>
       </div>
 
-      <div>
-        <h3 style="font-size:1rem; margin-bottom:10px;">即時得票排行</h3>
-        <div id="barsBox"></div>
-        <h3 style="font-size:1rem; margin:14px 0 8px;">已投票成員明細</h3>
-        <div id="logsBox">載入中...</div>
+      <!-- 2. 台中朝聖行旅 -->
+      <div class="card" id="card-台中朝聖行旅">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><h3>台中朝聖行旅</h3><span class="tag" style="background:#eff6ff;color:#2563eb;" id="vc-台中朝聖行旅">目前 0 票</span></div>
+          <div class="area">📍 台中市北區</div>
+          <div class="tags"><span class="tag g n2-only hide">當期最低均價</span><span class="tag">一中商圈旁</span><span class="tag">高CP值</span><span class="tag">機能優</span></div>
+          <div class="pbox n1-only"><div><small style="color:#64748b;">9人總價</small><br><b>NT$ 8,501</b></div><div style="text-align:right;"><small style="color:#64748b;">每人每晚</small><br><strong>NT$ 945</strong></div></div>
+          <div class="pbox n2-only hide"><div><small style="color:#64748b;">9人總價</small><br><b>NT$ 16,419</b></div><div style="text-align:right;"><small style="color:#64748b;">每人每晚</small><br><strong>NT$ 912</strong></div></div>
+          <ul class="specs n1-only"><li>1x 豪華家庭房 + 1x 家庭房，隨時免費取消、入住付款</li></ul>
+          <ul class="specs n2-only hide"><li>1x 家庭房 + 1x 豪華家庭房，2晚最低價、隨時免費取消</li></ul>
+        </div>
+        <button type="button" class="pick-btn" id="btn-台中朝聖行旅" onclick="togglePick('台中朝聖行旅')">+ 加入選票</button>
       </div>
-    </div>
-  </div>
-</div>
 
-<script>
-  const FORM_URL = "https://google.com";
-  const CSV_URL = "https://google.com";
-
-  const DATA = [
-    { id: "鹿港以安", area: "彰化縣鹿港鎮", tags: ["文青老宅", "榻榻米", "近鹿港老街"],
-      n1: { ok: true, tot: 7760, avg: 862, best: true, one: false, desc: "2x 家庭房－附私人衛浴 ($3,380+$4,380)，12/17前免費取消" },
-      n2: { ok: true, tot: 19560, avg: 1087, best: false, one: false, desc: "2x 家庭房－附私人衛浴 ($10,780+$8,780)，12/17前免費取消" } },
-    { id: "台中朝聖行旅", area: "台中市北區", tags: ["一中商圈旁", "高CP值", "機能優"],
-      n1: { ok: true, tot: 8501, avg: 945, best: false, one: false, desc: "1x 豪華家庭房 + 1x 家庭房，隨時免費取消、入住付款" },
-      n2: { ok: true, tot: 16419, avg: 912, best: true, one: false, desc: "1x 家庭房 + 1x 豪華家庭房，2晚最低價、隨時免費取消" } },
-    { id: "香榭驪舍大飯店", area: "台中市北區", tags: ["台中市區", "附浴缸"],
-      n1: { ok: true, tot: 10453, avg: 1161, best: false, one: true, desc: "1x 家庭房附浴缸 (90㎡, 5張加大雙人床)，9人同住一大間" },
-      n2: { ok: true, tot: 25717, avg: 1429, best: false, one: false, desc: "1x 高級家庭房 + 1x 高級四人房，12/28前免費取消" } },
-    { id: "茅店 BnB", area: "新竹縣北埔鄉", tags: ["歐式鄉村風", "含早餐", "附電梯"],
-      n1: { ok: true, tot: 11621, avg: 1291, best: false, one: false, desc: "2x 四人房 ($5,329+$6,292)，含早餐、12/31 18:00前免費取消" },
-      n2: { ok: false, tot: 0, avg: 0, best: false, one: false, desc: "12/31–1/2 期間已無連續兩晚空房" } },
-    { id: "米南精品旅館", area: "苗栗縣苗栗市", tags: ["汽車旅館", "獨立車位", "含早餐"],
-      n1: { ok: true, tot: 11916, avg: 1324, best: false, one: false, desc: "2x 小型雙人房 + 1x 雙人房 + 1x 豪華家庭套房，含早餐" },
-      n2: { ok: true, tot: 23832, avg: 1324, best: false, one: false, desc: "2x 小型雙人房 + 1x 雙人房 + 1x 豪華家庭套房，含早餐" } },
-    { id: "逢甲沐旅", area: "台中市西屯區", tags: ["步行3分逢甲夜市", "獨立衛浴"],
+      <!-- 3. 香榭驪舍大飯店 -->
+      <div class="card" id="card-香榭驪舍大飯店">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><h3>香榭驪舍大飯店</h3><span class="tag" style="background:#eff6ff;color:#2563eb;" id="vc-香榭驪舍大飯店">目前 0 票</span></div>
+          <div class="area">📍 台中市北區</div>

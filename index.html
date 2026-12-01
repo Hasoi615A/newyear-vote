@@ -32,11 +32,9 @@
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
       border-radius: 16px;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
     }
     header h1 { font-size: 1.5rem; margin-bottom: 6px; }
     header p { font-size: 0.92rem; opacity: 0.92; }
-
     .card {
       background: var(--card);
       border-radius: 14px;
@@ -57,51 +55,21 @@
       border-bottom: 2px solid var(--primary-light);
       padding-bottom: 8px;
     }
-
-    /* 房價比較表 */
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-      font-size: 0.88rem;
-    }
-    th, td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: #334155;
-      white-space: nowrap;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.88rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: #334155; white-space: nowrap; }
     .hotel-name { font-weight: 700; font-size: 0.96rem; color: #0f172a; }
     .loc-tag { font-size: 0.78rem; color: #475569; display: block; margin-top: 2px; }
     .price { font-weight: 700; color: var(--primary); font-size: 0.94rem; white-space: nowrap; }
     .per-person { font-size: 0.76rem; color: var(--muted); display: block; }
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
+    .badge { display: inline-block; font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; font-weight: 600; margin-top: 2px; }
     .badge-best { background: #dcfce7; color: #166534; }
     .badge-warn { background: #fef3c7; color: #92400e; }
     .sold-out { color: var(--danger); font-weight: 600; }
 
-    /* 投票表單 */
     .form-group { margin-bottom: 18px; }
-    .form-label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 8px;
-      font-size: 0.98rem;
-    }
+    .form-label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.98rem; }
     .form-label span { color: var(--danger); }
     input[type="text"] {
       width: 100%;
@@ -112,7 +80,7 @@
     }
     input[type="text"]:focus { outline: none; border-color: var(--primary); }
 
-    .radio-grid, .check-grid {
+    .option-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px;
@@ -125,27 +93,13 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      transition: all 0.15s;
       background: #fff;
       user-select: none;
     }
     .option-box:hover { border-color: var(--primary); background: var(--primary-light); }
-    .option-box.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      box-shadow: 0 0 0 1px var(--primary);
-    }
-    .option-box.disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      background: #f1f5f9;
-    }
-    .option-box input {
-      margin-top: 4px;
-      accent-color: var(--primary);
-      transform: scale(1.2);
-      cursor: pointer;
-    }
+    .option-box.selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 1px var(--primary); }
+    .option-box.disabled { opacity: 0.45; cursor: not-allowed; background: #f1f5f9; }
+    .option-box input { margin-top: 4px; accent-color: var(--primary); transform: scale(1.2); cursor: pointer; }
     .opt-title { font-weight: 700; font-size: 0.95rem; }
     .opt-sub { font-size: 0.8rem; color: var(--muted); }
 
@@ -153,7 +107,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       background: var(--primary);
       color: #fff;
       border: none;
@@ -163,72 +116,27 @@
       font-weight: 700;
       cursor: pointer;
       width: 100%;
-      transition: background 0.2s;
     }
     .btn:hover:not(:disabled) { background: var(--primary-hover); }
     .btn:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-sm {
-      width: auto;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      background: #e2e8f0;
-      color: #334155;
-    }
+    .btn-sm { width: auto; padding: 6px 12px; font-size: 0.85rem; background: #e2e8f0; color: #334155; }
     .btn-sm:hover { background: #cbd5e1; }
 
-    .status-msg {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      display: none;
-    }
+    .status-msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.92rem; display: none; }
     .status-msg.success { display: block; background: #dcfce7; color: #166534; }
     .status-msg.error { display: block; background: #fee2e2; color: #991b1b; }
 
-    /* 即時統計圖表 */
     .bar-row { margin-bottom: 14px; }
-    .bar-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.94rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    .bar-track {
-      height: 14px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #3b82f6, #2563eb);
-      border-radius: 999px;
-      transition: width 0.5s ease;
-    }
+    .bar-header { display: flex; justify-content: space-between; font-size: 0.94rem; font-weight: 600; margin-bottom: 5px; }
+    .bar-track { height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #2563eb); border-radius: 999px; transition: width 0.5s ease; }
     .bar-fill.top { background: linear-gradient(90deg, #f59e0b, #ea580c); }
 
-    .days-summary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 16px 0;
-    }
-    .day-pill {
-      background: #f1f5f9;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
+    .days-summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .day-pill { background: #f1f5f9; padding: 8px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; }
     .day-pill strong { color: var(--primary); }
 
-    .voters-list {
-      margin-top: 16px;
-      border-top: 1px dashed var(--border);
-      padding-top: 14px;
-    }
+    .voters-list { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 14px; }
     .voter-item {
       display: flex;
       flex-wrap: wrap;
@@ -243,14 +151,7 @@
     }
     .voter-name { font-weight: 700; color: #0f172a; }
     .voter-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      background: #e0e7ff;
-      color: #1e40af;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
+    .tag { background: #e0e7ff; color: #1e40af; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; }
     .tag-day { background: #fef3c7; color: #92400e; }
     .note-box { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
   </style>
@@ -262,7 +163,6 @@
     <p>9 位成人 ｜ 即時同步雲端投票結果，每人最多選 2 間心儀住宿</p>
   </header>
 
-  <!-- 1. 完整 6 間房價比較總表 -->
   <section class="card">
     <div class="card-title">
       <span>📋 6 間住宿跨年房價與房型比較表（9 位成人）</span>
@@ -279,63 +179,54 @@
         </thead>
         <tbody>
           <tr>
-            <td>
-              <span class="hotel-name">茅店 BnB</span>
-              <span class="loc-tag">📍 新竹縣北埔鄉｜歐式鄉村風/含早餐/附電梯</span>
-            </td>
-            <td>
-              <span class="price">TWD 11,621</span>
-              <span class="per-person">均價 $1,291 / 人</span>
-            </td>
-            <td>
-              <span class="sold-out">無空房（無連住）</span>
-            </td>
+            <td><span class="hotel-name">茅店 BnB</span><span class="loc-tag">📍 新竹縣北埔鄉｜歐式鄉村風/含早餐/附電梯</span></td>
+            <td><span class="price">TWD 11,621</span><span class="per-person">均價 $1,291 / 人</span></td>
+            <td><span class="sold-out">無空房（無連住）</span></td>
             <td>• 1x 四人房 ($5,329) + 1x 四人房 ($6,292)<br>• 含早餐、12/31 18:00 前免費取消</td>
           </tr>
           <tr>
-            <td>
-              <span class="hotel-name">鹿港以安</span>
-              <span class="loc-tag">📍 彰化縣鹿港鎮｜文青老宅/榻榻米/近老街</span>
-            </td>
-            <td>
-              <span class="price">TWD 7,760</span>
-              <span class="per-person">均價 $862 / 人</span>
-              <span class="badge badge-best">1 晚最低價</span>
-            </td>
-            <td>
-              <span class="price">TWD 19,560</span>
-              <span class="per-person">均價 $1,087 / 人晚</span>
-            </td>
+            <td><span class="hotel-name">鹿港以安</span><span class="loc-tag">📍 彰化縣鹿港鎮｜文青老宅/榻榻米/近老街</span></td>
+            <td><span class="price">TWD 7,760</span><span class="per-person">均價 $862 / 人</span><span class="badge badge-best">1 晚最低價</span></td>
+            <td><span class="price">TWD 19,560</span><span class="per-person">均價 $1,087 / 人晚</span></td>
             <td>• 2x 家庭房－附私人衛浴<br>• (1晚: $3,380+$4,380 / 2晚: $10,780+$8,780)</td>
           </tr>
           <tr>
-            <td>
-              <span class="hotel-name">台中朝聖行旅</span>
-              <span class="loc-tag">📍 台中市北區｜一中商圈旁/高CP值/機能優</span>
-            </td>
-            <td>
-              <span class="price">TWD 8,501</span>
-              <span class="per-person">均價 $945 / 人</span>
-            </td>
-            <td>
-              <span class="price">TWD 16,419</span>
-              <span class="per-person">均價 $912 / 人晚</span>
-              <span class="badge badge-best">2 晚最低價</span>
-            </td>
-            <td>• <strong>1 晚</strong>：1x 豪華家庭房 ($3,596) + 1x 家庭房 ($4,905)<br>• <strong>2 晚</strong>：1x 家庭房 ($9,096) + 1x 豪華家庭房 ($7,322)</td>
+            <td><span class="hotel-name">台中朝聖行旅</span><span class="loc-tag">📍 台中市北區｜一中商圈旁/高CP值/機能優</span></td>
+            <td><span class="price">TWD 8,501</span><span class="per-person">均價 $945 / 人</span></td>
+            <td><span class="price">TWD 16,419</span><span class="per-person">均價 $912 / 人晚</span><span class="badge badge-best">2 晚最低價</span></td>
+            <td>• 1晚：1x 豪華家庭房 ($3,596) + 1x 家庭房 ($4,905)<br>• 2晚：1x 家庭房 ($9,096) + 1x 豪華家庭房 ($7,322)</td>
           </tr>
           <tr>
-            <td>
-              <span class="hotel-name">香榭驪舍大飯店</span>
-              <span class="loc-tag">📍 台中市北區｜大房間9人同住/附浴缸</span>
-            </td>
-            <td>
-              <span class="price">TWD 10,453</span>
-              <span class="per-person">均價 $1,161 / 人</span>
-              <span class="badge badge-warn">1 晚同住一大間</span>
-            </td>
-            <td>
-              <span class="price">TWD 25,717</span>
-              <span class="per-person">均價 $1,429 / 人晚</span>
-            </td>
-            <td>• <strong>1 晚</strong>：1x 家庭房-附浴缸 (90㎡, 5張雙人床)<br>• <strong>2 晚</strong>：1x 高級家庭房 ($13,821) + 1x 高級四人房 ($11,896)</td>
+            <td><span class="hotel-name">香榭驪舍大飯店</span><span class="loc-tag">📍 台中市北區｜大房間9人同住/附浴缸</span></td>
+            <td><span class="price">TWD 10,453</span><span class="per-person">均價 $1,161 / 人</span><span class="badge badge-warn">1 晚同住一大間</span></td>
+            <td><span class="price">TWD 25,717</span><span class="per-person">均價 $1,429 / 人晚</span></td>
+            <td>• 1晚：1x 家庭房-附浴缸 (90㎡, 5張雙人床)<br>• 2晚：1x 高級家庭房 ($13,821) + 1x 高級四人房 ($11,896)</td>
+          </tr>
+          <tr>
+            <td><span class="hotel-name">逢甲沐旅</span><span class="loc-tag">📍 台中市西屯區｜步行3分鐘逢甲夜市/獨立衛浴</span></td>
+            <td><span class="price">TWD 12,000</span><span class="per-person">均價 $1,333 / 人</span></td>
+            <td><span class="price">TWD 22,000</span><span class="per-person">均價 $1,222 / 人晚</span><span class="badge badge-warn">2 晚唯一同住一大間</span></td>
+            <td>• 1x 高級家庭房（可入住 9 成人，5 張雙人床）<br>• 剩最後 1 間、12/24 前可免費取消</td>
+          </tr>
+          <tr>
+            <td><span class="hotel-name">米南精品旅館</span><span class="loc-tag">📍 苗栗縣苗栗市｜汽車旅館/獨立車位/含早餐</span></td>
+            <td><span class="price">TWD 11,916</span><span class="per-person">均價 $1,324 / 人</span></td>
+            <td><span class="price">TWD 23,832</span><span class="per-person">均價 $1,324 / 人晚</span></td>
+            <td>• 2x 小型雙人房 + 1x 雙人房 + 1x 豪華家庭套房<br>• 房價含早餐、獨立車位、12/28 前免費取消</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>🗳️ 投下你的一票</span>
+    </div>
+    <form id="voteForm">
+      <div class="form-group">
+        <label class="form-label" for="voterName">1. 你的名字 / 暱稱 <span>*</span></label>
+        <input type="text" id="voterName" placeholder="請輸入名字（例如：小明）" required />
+      </div>
+
+      <div class="form-group">

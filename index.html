@@ -1,1 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨年住宿投票與房價總覽（9位成人）</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 60px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    header p { font-size: 0.95rem; opacity: 0.92; }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+    }
+
+    /* 房價比較表 */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .hotel-name { font-weight: 700; font-size: 1rem; color: #0f172a; }
+    .hotel-en { font-size: 0.8rem; color: var(--muted); display: block; }
+    .price { font-weight: 700; color: var(--primary); font-size: 0.98rem; }
+    .per-person { font-size: 0.78rem; color: var(--muted); display: block; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .badge-best { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .sold-out { color: var(--danger); font-weight: 600; }
+
+    /* 投票表單 */
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+    .form-label span { color: var(--danger); }
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .radio-grid, .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .option-box {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s;
+      background: #fff;
+      user-select: none;
+    }
+    .option-box:hover { border-color: var(--primary); background: var(--primary-light); }
+    .option-box.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .option-box.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: #f1f5f9;
+    }
+    .option-box input { margin-top: 4px; accent-color: var(--primary); transform: scale(1.15); }
+    .opt-title { font-weight: 700; font-size: 0.96rem; }
+    .opt-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .btn:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-sm {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-sm:hover { background: #cbd5e1; }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .status-msg.success { display: block; background: #dcfce7; color: #166534; }
+    .status-msg.error { display: block; background: #fee2e2; color: #991b1b; }
+
+    /* 即時統計圖表 */
+    .bar-row { margin-bottom: 14px; }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+    .bar-fill.top { background: linear-gradient(90deg, #f59e0b, #ea580c); }
+
+    .days-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .day-pill {
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .day-pill strong { color: var(--primary); }
+
+    .voters-list {
+      margin-top: 16px;
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+    .voter-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      gap: 6px;
+    }
+    .voter-name { font-weight: 700; color: #0f172a; }
+    .voter-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .tag-day { background: #fef3c7; color: #92400e; }
+    .note-box {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🎆 跨年住宿總整理與線上投票</h1>
+    <p>9 位成人 ｜ 即時同步雲端投票結果，每人最多選 2 間心儀住宿</p>
+  </header>
+
+  <!-- 1. 房價比較總表 -->
+  <section class="card">
+    <div class="card-title">
+      <span>📋 6 間住宿跨年房價比較表（9 位成人總價）</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>住宿名稱</th>
+            <th>12/31–1/1（1 晚）</th>
+            <th>12/31–1/2（2 晚）</th>
+            <th>房型配置與重要備註</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="hotel-name">鹿港以安</span>
+              <span class="hotel-en">Lukang Yian B&B</span>
+            </td>
+            <td>
+              <span class="price">TWD 7,760</span>
+              <span class="per-person">約 $862 / 人</span>
+              <span class="badge badge-best">1 晚最低價</span>
+            </td>
+            <td>
+              <span class="price">TWD 19,560</span>
+              <span class="per-person">約 $1,087 / 人每晚</span>
+            </td>
+            <td>• <strong>2 間</strong> 家庭房－附私人衛浴<br>• 12/17 前可免費取消</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="hotel-name">台中朝聖行旅</span>
+              <span class="hotel-en">Taichung Saint Hotel</span>
+            </td>
+            <td>
+              <span class="price">TWD 8,501</span>
+              <span class="per-person">約 $945 / 人</span>
+            </td>
+            <td>
+              <span class="price">TWD 16,419</span>
+              <span class="per-person">約 $912 / 人每晚</span>
+              <span class="badge badge-best">2 晚最低價</span>
+            </td>
+            <td>• <strong>1 間</strong> 豪華家庭房 + <strong>1 間</strong> 家庭房<br>• 隨時可免費取消、入住時付款</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="hotel-name">香榭驪舍大飯店</span>
+              <span class="hotel-en">Hotel Champs Elysées</span>
+            </td>
+            <td>
+              <span class="price">TWD 10,453</span>
+              <span class="per-person">約 $1,161 / 人</span>
+              <span class="badge badge-warn">1 晚同住一大間</span>
+            </td>
+            <td>
+              <span class="price">TWD 25,717</span>
+              <span class="per-person">約 $1,429 / 人每晚</span>
+            </td>
+            <td>• <strong>1 晚</strong>：1 間家庭房附浴缸（5 張加大雙人床）<br>• <strong>2 晚</strong>：1 間高級家庭房 + 1 間高級四人房<br>• 12/28 前可免費取消、入住時付款</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="hotel-name">茅店 BnB</span>
+              <span class="hotel-en">Maodian BnB</span>
+            </td>
+            <td>
+              <span class="price">TWD 11,621</span>
+              <span class="per-person">約 $1,291 / 人</span>
+            </td>
+            <td>
+              <span class="sold-out">無空房</span>
+            </td>
+            <td>• <strong>2 間</strong> 四人房（房價<strong>含早餐</strong>）<br>• 12/31 18:00 前可免費取消</td>
+          </tr>
 
